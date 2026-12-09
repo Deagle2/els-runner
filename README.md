@@ -87,6 +87,14 @@ Allow a few seconds for startup. The test rejects a tampered job, then runs two 
 - [The regalu program and SPI loader (pinned as submodule)](https://github.com/vicharak-in/shrike/tree/62d245cf9193d6e55c61cd502a13215ee175a374/examples/shrike_picorv32)
 
 
+### Why `RESULT=3`?
+
+`RESULT` is the 2-bit value from the
+`regalu` RV32I conformance program (in `signed_job_test.py`): it tests
+`add, sub, sll, srl, sra, and, or, xor, slt, sltu`, sums the results (expected
+`150`), and stores `3` on success.
+- RESULT == {`3` = PASS, `1` = wrong value, `0` = CPU never stored (trap/hang)}.
+
 ---
 
 | Part | Job |
@@ -109,7 +117,11 @@ Allow a few seconds for startup. The test rejects a tampered job, then runs two 
 - **SWD `No ACK`:** power off, seat JP8's shorting cap, leave JP7 open, then retry.
 - **No Shrike connection:** check Shrike → **J11** and PC → **J10**.
 - **Wrong COM port:** use the MCU-Link VCom number from Device Manager; close any other serial monitor before running the test.
-- **Valid job gets `AUTH_REJECT`:** the PC private key and NXP public key differ. Rebuild and reflash with the matching generated header. 
+- **Valid job gets `AUTH_REJECT`:** the PC private key and NXP public key differ. Rebuild and reflash with the matching generated header.
+- If `main.py` and `main.py.bak` both exist & the backup is disposable then:
+```python
+  .\.venv\Scripts\python.exe -m mpremote exec "import os; os.remove('main.py.bak')"
+```
 
 ---
 Built with the NXP MCUXpresso SDK, [Vicharak's Shrike PicoRV32 example](upstream/shrike/examples/shrike_picorv32) (git submodule, pinned), and Claire Wolf's PicoRV32 core. See [LICENSE](LICENSE) for license terms.
