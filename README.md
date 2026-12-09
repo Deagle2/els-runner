@@ -13,14 +13,13 @@ PC ──USB── NXP J10 (MCU-Link VCom)
 ## Windows quickstart
 
 ```powershell
-git clone --recursive https://github.com/Deagle2/els-runner.git
+git clone https://github.com/Deagle2/els-runner.git
+cd els-runner
+git submodule update --init upstream/shrike
 ```
 
-The `--recursive` flag also fetches the `upstream/shrike` submodule (pinned
-to commit `62d245c`). This project uses the bitstream and driver from its
-`examples/shrike_picorv32` folder — nothing else is required.
-
-Run commands in PowerShell from this repository's root.
+The submodule update fetches `upstream/shrik`e (pinned to commit `62d245c`) without recursing into upstream's own submodules (`lib/micropython`, `lib/shrike_arduino`)
+ 
 
 ### 1. Install software
 
