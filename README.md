@@ -87,7 +87,17 @@ Allow a few seconds for startup. The test rejects a tampered job, then runs two 
 - [The regalu program and SPI loader (pinned as submodule)](https://github.com/vicharak-in/shrike/tree/62d245cf9193d6e55c61cd502a13215ee175a374/examples/shrike_picorv32)
 
 
-### Why `RESULT=3`?
+###  Expected Output
+
+```bash 
+Tampered job: AUTH_REJECT
+Signed wrong-result job: AUTH_OK, RESULT=1
+Signed regalu job: AUTH_OK, RESULT=3
+ELS receipts: verified
+PASS
+```
+
+#### Why `RESULT=3`?
 
 `RESULT` is the 2-bit value from the
 `regalu` RV32I conformance program (in `signed_job_test.py`): it tests
@@ -95,7 +105,7 @@ Allow a few seconds for startup. The test rejects a tampered job, then runs two 
 `150`), and stores `3` on success.
 - RESULT == {`3` = PASS, `1` = wrong value, `0` = CPU never stored (trap/hang)}.
 
----
+--- 
 
 | Part | Job |
 | --- | --- |
