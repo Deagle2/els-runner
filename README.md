@@ -8,6 +8,20 @@ PC ──USB── NXP J10 (MCU-Link VCom)
 
 **Do not swap J10 and J11.**
 
+--- 
+
+| Part | Job |
+| --- | --- |
+| PC/your system | Signs a 32-word RISC-V program with a private key, sends it, verifies the receipt|
+| Shrike FPGA | Hosts and executes the PicoRV32 core|
+| RP2040 | Comms between ELS core and FPGA |
+|MCXN236 | **EdgeLock (ELS)** hardware hashes the program, verifies signature (security gate), and signs the receipt|
+
+
+## Setup
+
+![Setup](docs/setup.jpg)
+
 
 
 ## Windows quickstart
@@ -104,20 +118,6 @@ PASS
 `add, sub, sll, srl, sra, and, or, xor, slt, sltu`, sums the results (expected
 `150`), and stores `3` on success.
 - RESULT == {`3` = PASS, `1` = wrong value, `0` = CPU never stored (trap/hang)}.
-
---- 
-
-| Part | Job |
-| --- | --- |
-| PC/your system | Signs a 32-word RISC-V program with a private key, sends it, verifies the receipt|
-| Shrike FPGA | Hosts and executes the PicoRV32 core|
-| RP2040 | Comms between ELS core and FPGA |
-|MCXN236 | **EdgeLock (ELS)** hardware hashes the program, verifies signature (security gate), and signs the receipt|
-
-
-## Setup
-
-![Setup](docs/setup.jpg)
 
 ---
 ## If something fails
