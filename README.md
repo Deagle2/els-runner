@@ -13,7 +13,7 @@ PC ──USB── NXP J10 (MCU-Link VCom)
 ## Windows quickstart
 
 ```powershell
-git clone --recursive https://github.com/Deagle2/els-runner-secworks.git
+git clone --recursive https://github.com/Deagle2/els-runner.git
 ```
 
 The `--recursive` flag also fetches the `upstream/shrike` submodule (pinned
