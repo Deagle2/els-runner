@@ -1,0 +1,3 @@
+[submodule "upstream/shrike"]
+	path = upstream/shrike
+	url = https://github.com/vicharak-in/shrike.git

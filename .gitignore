@@ -1,0 +1,17 @@
+# Demo signing key — NEVER commit. Generate your own with host/make_dev_key.py
+*.pem
+
+# Generated public-key header (created by make_dev_key.py, unique per user)
+nxp_firmware/developer_public_key.h
+
+# Build output
+nxp_firmware/build/
+**/build/
+*.elf
+*.bin.tmp
+
+# Python / editor
+__pycache__/
+.venv/
+.venv-*/
+.vscode/
